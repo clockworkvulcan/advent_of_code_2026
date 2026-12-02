@@ -46,6 +46,16 @@ func countNumbers(filename string) (map[int]int, error) {
 	return counts, nil
 }
 
+func printAndMultiply(label string, entries []numCount) {
+	fmt.Println(label)
+	product := 1
+	for _, entry := range entries {
+		fmt.Printf("%d appears %d time(s)\n", entry.num, entry.count)
+		product *= entry.num
+	}
+	fmt.Printf("Product: %d\n", product)
+}
+
 func main() {
 	counts, err := countNumbers("input.txt")
 	if err != nil {
@@ -65,10 +75,6 @@ func main() {
 		return cmp.Compare(a.num, b.num) // tie-breaker: ascending by number
 	})
 
-	product := 1
-	for _, entry := range results[:min(3, len(results))] {
-		fmt.Printf("%d appears %d time(s)\n", entry.num, entry.count)
-		product *= entry.num
-	}
-	fmt.Printf("Product: %d\n", product)
+	printAndMultiply("Most frequent:", results[:min(3, len(results))])
+	printAndMultiply("Least frequent:", results[max(0, len(results)-3):])
 }
