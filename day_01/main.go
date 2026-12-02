@@ -65,7 +65,10 @@ func main() {
 		return cmp.Compare(a.num, b.num) // tie-breaker: ascending by number
 	})
 
-	for _, entry := range results {
+	product := 1
+	for _, entry := range results[:min(3, len(results))] {
 		fmt.Printf("%d appears %d time(s)\n", entry.num, entry.count)
+		product *= entry.num
 	}
+	fmt.Printf("Product: %d\n", product)
 }
